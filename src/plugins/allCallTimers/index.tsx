@@ -95,10 +95,7 @@ let runOneTime = true;
 export default definePlugin({
     name: "AllCallTimers",
     description: "Add call timer to all users in a server voice channel.",
-    authors: [{
-        name: "Max",
-        id: 0n
-    }, Devs.D3SOX, Devs.EnergoStalin],
+    authors: [Devs.MaxHerbold, Devs.D3SOX, Devs.EnergoStalin],
 
     settings,
 

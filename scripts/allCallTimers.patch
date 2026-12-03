@@ -1,7 +1,7 @@
 diff --git a/src/plugins/allCallTimers/index.tsx b/src/plugins/allCallTimers/index.tsx
 --- a/src/plugins/allCallTimers/index.tsx
 +++ b/src/plugins/allCallTimers/index.tsx
-@@ -95,10 +95,7 @@
+@@ -95,19 +95,16 @@
  export default definePlugin({
      name: "AllCallTimers",
      description: "Add call timer to all users in a server voice channel.",
@@ -9,7 +9,19 @@ diff --git a/src/plugins/allCallTimers/index.tsx b/src/plugins/allCallTimers/ind
 -        name: "Max",
 -        id: 0n
 -    }, Devs.D3SOX],
-+    authors: [Devs.MaxHerbold, Devs.D3SOX],
++    authors: [Devs.MaxHerbold, Devs.D3SOX, Devs.EnergoStalin],
  
      settings,
  
+     patches: [
+         {
+-            find: ".usernameSpeaking]:",
++            find: "#{intl::GUEST_NAME_SUFFIX})]",
+             replacement: {
+-                match: /\i\.getName\((\i)\),/,
+-                replace: "$&$self.showInjection($1.id),"
++                match: /#{intl::GUEST_NAME_SUFFIX}[^"]+""(?<=user:(\i).+?)/,
++                replace: "$&,$self.showInjection($1.id)"
+             }
+         }
+     ],

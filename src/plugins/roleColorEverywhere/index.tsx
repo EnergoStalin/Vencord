@@ -114,6 +114,7 @@ export default definePlugin({
     authors: [Devs.KingFish, Devs.lewisakura, Devs.AutumnVN, Devs.Kyuuhachi, Devs.jamesbt365, Devs.EnergoStalin],
     description: "Adds the top role color anywhere possible",
     tags: ["Roles", "Appearance"],
+    dependencies: ["UserSettingsAPI"],
     settings,
 
     patches: [
@@ -229,9 +230,9 @@ export default definePlugin({
     },
 
     start() {
-        DeveloperMode.updateSetting(true);
-
         settings.store.userColorFromRoles ??= {};
+
+        DeveloperMode.updateSetting(true);
     },
 
     getColorInt(userId: string, channelOrGuildId: string) {
